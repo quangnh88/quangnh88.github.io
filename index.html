@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gimelin – Game VFX for Unity</title>
+<meta name="description" content="Gimelin makes visual effects for Unity games. Gin Vfx: 470+ effects for URP – combat skills, fire, ice, lightning, magic circles, status effects, water and weather.">
+<meta property="og:title" content="Gimelin – Game VFX for Unity">
+<meta property="og:description" content="Gin Vfx: 470+ effects for Unity URP, in 3D and 2D.">
+<meta property="og:image" content="img/social.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --bg:#0d0f14; --panel:#161a22; --line:#262c38; --text:#e8eaf0; --dim:#9aa3b5; --gold:#ffb347; --cyan:#5fd4ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color:var(--cyan); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header.top { display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; letter-spacing:.3px; }
+  .brand img { width:40px; height:40px; border-radius:10px; }
+  nav a { color:var(--dim); text-decoration:none; margin-left:22px; font-size:15px; }
+  nav a:hover { color:var(--text); }
+  .hero { position:relative; border-radius:18px; overflow:hidden; margin:8px 0 28px; aspect-ratio:3/2; width:100%; background:#000; }
+  .hero img { width:100%; height:100%; object-fit:cover; display:block; }
+  .intro { margin:-8px 0 40px; }
+  .intro h1 { margin:0 0 6px; font-size:clamp(28px,4vw,46px); line-height:1.15; }
+  .intro p { margin:0 0 18px; color:var(--dim); max-width:640px; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:10px; font-weight:600; text-decoration:none; margin:0 10px 10px 0; }
+  .btn.main { background:var(--gold); color:#1a1205; }
+  .btn.alt { border:1px solid #4a5366; color:var(--text); }
+  section { margin:56px 0; }
+  h2 { font-size:28px; margin:0 0 8px; }
+  .lead { color:var(--dim); margin:0 0 26px; max-width:760px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+  .stat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+  .stat b { display:block; font-size:30px; color:var(--gold); line-height:1.1; }
+  .stat span { color:var(--dim); font-size:14px; }
+  .themes { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .theme { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .theme h3 { margin:0 0 4px; font-size:17px; }
+  .theme p { margin:0; color:var(--dim); font-size:14px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+  .gallery figure { margin:0; border-radius:12px; overflow:hidden; background:#000; cursor:zoom-in; position:relative; }
+  .gallery img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; transition:transform .25s; }
+  .gallery figure:hover img { transform:scale(1.04); }
+  .gallery figcaption { position:absolute; left:0; right:0; bottom:0; padding:18px 12px 8px; font-size:13px; background:linear-gradient(transparent, rgba(0,0,0,.8)); }
+  .video { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#000; border:1px solid var(--line); }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .req { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .req ul { margin:0; padding-left:20px; color:var(--dim); }
+  .req li { margin:4px 0; }
+  .contact { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:28px; }
+  .contact p { margin:6px 0; }
+  footer { color:#6b7385; font-size:13px; padding:30px 0 40px; border-top:1px solid var(--line); margin-top:60px; }
+  #box { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; padding:20px; }
+  #box img { max-width:100%; max-height:100%; border-radius:8px; }
+  #box.on { display:flex; }
+  @media (max-width:820px) { .themes { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px) { .themes { grid-template-columns:1fr; } nav { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="img/icon.png" alt="">Gimelin</div>
+    <nav>
+      <a href="#ginvfx">Gin Vfx</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#video">Video</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero"><img src="img/cover.jpg" alt="Gin Vfx – fire dragon, lightning, fire tornado, ice and magic effects"></div>
+  <div class="intro">
+      <h1>Visual effects for Unity games</h1>
+      <p>I make ready-to-use VFX for indie developers: skills, elements, magic and weather that drop straight into your scene.</p>
+      <a class="btn main" href="https://u3d.as/4piV">Gin Vfx on the Asset Store</a>
+      <a class="btn alt" href="#gallery">See the effects</a>
+    </div>
+
+  <section id="ginvfx">
+    <h2>Gin Vfx – 470+ Effects All in One</h2>
+    <p class="lead">A collection of 17 effect packs for the Universal Render Pipeline. Every effect is a prefab: drag it into a scene or start it with one line of code. Colours, sizes and timing are Inspector settings. Most packs work in 3D and in 2D (side view and top-down).</p>
+    <div class="stats">
+      <div class="stat"><b>470+</b><span>effects</span></div>
+      <div class="stat"><b>565</b><span>prefabs</span></div>
+      <div class="stat"><b>79</b><span>custom shaders</span></div>
+      <div class="stat"><b>30</b><span>demo scenes</span></div>
+      <div class="stat"><b>3D + 2D</b><span>views in most packs</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What is inside</h2>
+    <p class="lead">Nine themes, from the first hit of a fight to the weather around it.</p>
+    <div class="themes">
+      <div class="theme"><h3>Combat</h3><p>20 skills, 71 muzzle flashes, 80 impacts that leave marks on surfaces.</p></div>
+      <div class="theme"><h3>Elements</h3><p>37 fire effects, 25 ice effects, lightning strikes and hot air.</p></div>
+      <div class="theme"><h3>Magic</h3><p>30 magic circles in 5 levels and 6 magic orbs.</p></div>
+      <div class="theme"><h3>Weapons</h3><p>5 enchantments on 10 kinds of equipment, 12 magic arrows with a bow.</p></div>
+      <div class="theme"><h3>Status</h3><p>40 status effects that attach to a character or a sprite.</p></div>
+      <div class="theme"><h3>Ground</h3><p>12 fields that react when a character walks through them.</p></div>
+      <div class="theme"><h3>Water</h3><p>Rivers, waterfalls, pools and ripples in anime and realistic styles.</p></div>
+      <div class="theme"><h3>Weather</h3><p>Rain, snow, storms, fog, falling leaves, light beams, grass and trees.</p></div>
+      <div class="theme"><h3>Items</h3><p>Loot glow in 3 styles and 5 rarities, dissolve, outline, potions, crystals.</p></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <p class="lead">Screenshots taken in Unity from the demo scenes of the pack. Click a picture to see it larger.</p>
+    <div class="gallery">
+      <figure><img loading="lazy" src="img/firefx-hydra.jpg" alt=""><figcaption>Fire – Hydra</figcaption></figure>
+      <figure><img loading="lazy" src="img/circlefx-level-5-elf.jpg" alt=""><figcaption>Magic circle – Level 5</figcaption></figure>
+      <figure><img loading="lazy" src="img/lightningfx-lightning-strike.jpg" alt=""><figcaption>Lightning strike</figcaption></figure>
+      <figure><img loading="lazy" src="img/combatfx-lotus-bloom.jpg" alt=""><figcaption>Combat skill – Lotus Bloom</figcaption></figure>
+      <figure><img loading="lazy" src="img/firefx-tornado.jpg" alt=""><figcaption>Fire tornado</figcaption></figure>
+      <figure><img loading="lazy" src="img/icefx-overview.jpg" alt=""><figcaption>Ice effects</figcaption></figure>
+      <figure><img loading="lazy" src="img/weaponfx-swords.jpg" alt=""><figcaption>Enchanted swords</figcaption></figure>
+      <figure><img loading="lazy" src="img/arrowfx-fire.jpg" alt=""><figcaption>Magic arrows – Fire</figcaption></figure>
+      <figure><img loading="lazy" src="img/magicorb-eclipse-atom-tide.jpg" alt=""><figcaption>Magic orbs</figcaption></figure>
+      <figure><img loading="lazy" src="img/fieldfx-hex-neon.jpg" alt=""><figcaption>Reactive ground – Hex Neon</figcaption></figure>
+      <figure><img loading="lazy" src="img/waterfx-cliff.jpg" alt=""><figcaption>Waterfall</figcaption></figure>
+      <figure><img loading="lazy" src="img/weatherfx-spring-cherry-blossom.jpg" alt=""><figcaption>Weather – Spring</figcaption></figure>
+      <figure><img loading="lazy" src="img/weatherfx-the-weather-turns.jpg" alt=""><figcaption>Weather – Storm</figcaption></figure>
+      <figure><img loading="lazy" src="img/combatfx-2d-side-skills.jpg" alt=""><figcaption>2D side view – Skills</figcaption></figure>
+      <figure><img loading="lazy" src="img/weatherfx-2d-side-autumn-rain.jpg" alt=""><figcaption>2D side view – Autumn rain</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="video">
+    <h2>Video</h2>
+    <p class="lead">A short tour of the pack, recorded in Unity. More on the <a href="https://www.youtube.com/@ginmelin">YouTube channel</a>.</p>
+    <!-- Put the id of your YouTube video after "embed/" (the part after watch?v= in its link). -->
+    <div class="video"><iframe data-id="VIDEO_ID" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Gin Vfx trailer" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+  </section>
+
+  <section>
+    <h2>Requirements</h2>
+    <div class="req">
+      <ul>
+        <li>Unity 6 (6000.0 or newer)</li>
+        <li>Universal Render Pipeline 17 or newer</li>
+        <li>Depth Texture, Opaque Texture and HDR on in the URP Asset (the included Hub window does this with one button each)</li>
+        <li>Bloom in a Volume for the glow</li>
+      </ul>
+      <ul>
+        <li>Universal Renderer and URP 2D Renderer</li>
+        <li>Tested on Windows (Direct3D 11 and 12)</li>
+        <li>Built-in pipeline and HDRP are not supported</li>
+        <li>Visuals only: no sounds and no damage logic</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Contact</h2>
+      <p>Questions about Gin Vfx, a bug report or a custom effect request – write to me:</p>
+      <p><a href="mailto:quangnh8899@gmail.com">quangnh8899@gmail.com</a></p>
+      <p>YouTube: <a href="https://www.youtube.com/@ginmelin">youtube.com/@ginmelin</a></p>
+      <p>Unity Asset Store: <a href="https://u3d.as/4piV">u3d.as/4piV</a></p>
+    </div>
+  </section>
+
+  <footer>© 2026 Gimelin. Unity is a trademark of Unity Technologies; this site is not affiliated with Unity.</footer>
+</div>
+
+<div id="box"><img alt=""></div>
+<script>
+  const v = document.querySelector(".video iframe");
+  if (v && v.dataset.id === "VIDEO" + "_ID") v.parentElement.outerHTML = '<a class="btn main" href="https://www.youtube.com/@ginmelin">Watch the videos on YouTube</a>';
+  const box = document.getElementById('box'), big = box.querySelector('img');
+  document.querySelectorAll('.gallery figure').forEach(f => f.onclick = () => { big.src = f.querySelector('img').src; box.classList.add('on'); });
+  box.onclick = () => box.classList.remove('on');
+  document.onkeydown = e => { if (e.key === 'Escape') box.classList.remove('on'); };
+</script>
+</body>
+</html>
